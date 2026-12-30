@@ -1,0 +1,531 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --papel: #faf7f2;
+  --tinta: #302923;
+  --arcilla: #854939;
+  --linea: #e5dbd1;
+  --gris: #6d6057;
+  --serif: "Fraunces Variable", Georgia, serif;
+}
+body {
+  margin: 0;
+  color: var(--tinta);
+  background: var(--papel);
+  font:
+    16px/1.55 "DM Sans Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: var(--arcilla);
+  text-underline-offset: 4px;
+}
+a:hover,
+.enlace:hover,
+summary:hover {
+  color: #653021;
+  text-decoration: underline;
+}
+main,
+.barra {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--linea);
+}
+.barra,
+.grupo,
+.fila,
+nav,
+.config {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fila,
+.barra {
+  justify-content: space-between;
+}
+.barra,
+.mandos,
+.filtros,
+.grupo,
+.casos,
+footer {
+  flex-wrap: wrap;
+}
+.barra {
+  padding: 16px 0;
+  justify-content: center;
+}
+nav {
+  gap: clamp(16px, 3vw, 40px);
+  font-size: 14px;
+}
+header a {
+  color: inherit;
+  text-decoration: none;
+}
+.marca {
+  font: 470 32px/1.2 var(--serif);
+  letter-spacing: -0.06em;
+}
+em {
+  color: var(--arcilla);
+  font-weight: 390;
+}
+.portada {
+  margin: 24px 0 34px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #efe6db;
+  display: grid;
+}
+.portada > div:first-child {
+  padding: clamp(24px, 3.8vw, 52px);
+  align-self: center;
+}
+.foto {
+  background: center 45% / cover url(./tejidos.webp);
+  min-height: 130px;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 420;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(40px, 5.1vw, 68px);
+}
+h1 em {
+  display: block;
+}
+.portada p {
+  max-width: 45ch;
+  margin: 16px 0 0;
+  color: #57493f;
+}
+h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+h3 {
+  margin: 36px 0 14px;
+  font-size: clamp(23px, 2.4vw, 30px);
+}
+h4 {
+  font-size: 22px;
+}
+section {
+  scroll-margin: 20px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: #fffdf9;
+  border: 1px solid #cfc2b6;
+  border-radius: 12px;
+  padding: 10px 12px;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+}
+button,
+select,
+summary,
+input[type="range"] {
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  background: #f1e8df;
+}
+.config {
+  border-color: transparent;
+  background: var(--arcilla);
+  color: white;
+  justify-content: center;
+  gap: 8px;
+}
+.config:hover,
+.config[aria-expanded="true"] {
+  background: #693629;
+}
+:focus-visible {
+  outline: 3px solid #926046;
+  outline-offset: 2px;
+}
+.fila.mandos,
+.filtros,
+.casos {
+  margin-bottom: 20px;
+}
+.grupo {
+  gap: 8px;
+  width: 100%;
+}
+.grupo > * {
+  flex: 1 1 auto;
+}
+.grupo input {
+  min-width: 130px;
+}
+.duo,
+.ajustes,
+.metricas,
+.pasos,
+.balance {
+  display: grid;
+  gap: 18px;
+}
+article,
+.ajustes,
+.tabla,
+dialog {
+  background: #fffdfa;
+  border: 1px solid var(--linea);
+  border-radius: 18px;
+  min-width: 0;
+}
+article,
+.ajustes,
+dialog,
+.pasos > div,
+.formula {
+  padding: clamp(16px, 2.15vw, 30px);
+}
+article {
+  --curva: #a95842;
+  padding-top: 12px;
+  padding-bottom: 20px;
+}
+article + article {
+  --curva: #61775e;
+}
+.tipo {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--gris);
+}
+.enlace,
+th button {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 4px 0;
+  font-weight: 580;
+  font-size: 14px;
+  color: var(--arcilla);
+}
+.nombre {
+  min-width: 0;
+  width: 73%;
+  font: 420 clamp(19px, 2.2vw, 30px)/1.3 var(--serif);
+  letter-spacing: -0.04em;
+  padding: 0 2px;
+  border: 0;
+  text-overflow: ellipsis;
+  border-radius: 4px;
+}
+.nombre option {
+  font: 16px system-ui;
+}
+strong {
+  font: 440 clamp(23px, 2.55vw, 34px)/1.2 var(--serif);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+small,
+footer,
+article p,
+.metricas,
+figcaption {
+  font:
+    normal 14px/1.5 "DM Sans Variable",
+    sans-serif;
+  color: var(--gris);
+  letter-spacing: normal;
+}
+strong small {
+  font-size: 12px;
+}
+.etiqueta {
+  display: inline-block;
+  font-size: 13px;
+  border-radius: 20px;
+  background: #efe7d5;
+  color: #664c28;
+  padding: 4px 12px;
+  margin: 8px 0 0;
+}
+[data-estado^="Alta"] {
+  background: #e2ebdd;
+  color: #385334;
+}
+[data-estado^="Posible"] {
+  background: #f3dfda;
+  color: #7a3d32;
+}
+figure {
+  margin: 20px 0 16px;
+}
+figcaption {
+  font-size: 13px;
+}
+article svg {
+  color: var(--curva);
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+text {
+  font:
+    13px "DM Sans Variable",
+    sans-serif;
+  fill: var(--gris);
+}
+.metricas {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  border-top: 1px solid var(--linea);
+  padding-top: 14px;
+  font-size: clamp(11px, 1.15vw, 14px);
+}
+.metricas b {
+  display: block;
+  color: var(--tinta);
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 540;
+}
+article p {
+  margin: 12px 0 0;
+}
+.ajustes {
+  margin-bottom: 20px;
+  align-items: center;
+  font-size: 14px;
+  background: #efeae2;
+}
+.ajustes input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  accent-color: var(--arcilla);
+}
+output {
+  float: right;
+  font-weight: bold;
+}
+.ajustes p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#catalogo,
+#metodo {
+  margin-top: 52px;
+}
+sup {
+  font:
+    14px "DM Sans Variable",
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--gris);
+}
+.tabla {
+  overflow: auto;
+}
+#catalogo .tabla {
+  max-height: 560px;
+}
+thead {
+  position: sticky;
+  top: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+  font-size: 14px;
+}
+td,
+th {
+  padding: 10px 14px;
+}
+th {
+  background: #efeae2;
+  font-weight: 600;
+}
+td {
+  border-top: 1px solid var(--linea);
+}
+td small {
+  display: block;
+  font-size: 12px;
+}
+td button.enlace {
+  min-height: 30px;
+}
+tr:hover td {
+  background: #faf4ef;
+}
+meter {
+  width: 70px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+meter::-webkit-meter-optimum-value {
+  background: #a86a54;
+}
+.lectura {
+  max-width: 77ch;
+}
+.pasos > div,
+.balance > div,
+.formula {
+  border-radius: 16px;
+  background: #efeae2;
+}
+.pasos > div:nth-child(2) {
+  background: #e6eadf;
+}
+.pasos > div:last-child {
+  background: #f3e5e0;
+}
+.pasos {
+  margin: 28px 0 16px;
+}
+.pasos p {
+  font-size: 15px;
+}
+.formula {
+  text-align: center;
+  background: #fffdf9;
+  border: 1px solid var(--linea);
+}
+.formula p {
+  margin: 12px 0 0;
+}
+.balance {
+  margin: 24px 0;
+}
+.balance > div {
+  padding: 20px;
+}
+.balance strong {
+  display: block;
+  color: var(--arcilla);
+  margin-bottom: 6px;
+}
+.casos label,
+summary {
+  font-weight: 600;
+}
+li {
+  margin: 12px 0;
+}
+footer {
+  padding: 30px 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--linea);
+}
+dialog {
+  color: inherit;
+  width: min(760px, 96%);
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #37251d77;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog h2,
+details {
+  margin: 16px 0;
+}
+caption {
+  text-align: left;
+  padding: 12px;
+}
+@media (min-width: 620px) {
+  .barra {
+    justify-content: space-between;
+  }
+  .grupo {
+    width: auto;
+  }
+  .portada {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ajustes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .balance {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 840px) {
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ajustes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pasos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 500px) {
+  article .fila:nth-child(2) {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .nombre {
+    width: 100%;
+    font-size: 22px;
+  }
+  .nombre + strong {
+    display: block;
+  }
+  .etiqueta {
+    margin-top: 6px;
+  }
+  .grupo > * {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .portada {
+    margin-top: 16px;
+  }
+  .filtros .grupo > * {
+    width: 100%;
+  }
+  .mandos .config {
+    width: 100%;
+  }
+  .metricas {
+    font-size: 11px;
+  }
+  .barra {
+    gap: 8px;
+  }
+  .casos select {
+    width: 100%;
+  }
+  text {
+    font-size: 15px;
+  }
+}
